@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ level.capitalize() }} Level</title>
+</head>
+<body>
+    <h2>{{ level.capitalize() }} Level - Camera Feed</h2>
+    <img src="{{ url_for('video_feed') }}" width="800" />
+    <br><br>
+    <a href="/">⬅ Back</a>
+</body>
+</html>

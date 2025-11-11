@@ -1,0 +1,95 @@
+body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url('img1.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+      transition: width 0.3s ease;
+    }
+
+    .sidebar h2 {
+      color: #1b5e20;
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main h1 {
+      color: #1b5e20;
+      font-size: 32px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* Level Cards */
+    .level-cards {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .level-card {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px 40px;
+      width: 220px;
+      height: 180px;
+      text-align: center;
+      color: #1b5e20;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .level-card:hover {
+      background: rgba(46, 125, 50, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .level-card span {
+      display: block;
+      font-size: 14px;
+      color: #333;
+      font-weight: normal;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .level-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }

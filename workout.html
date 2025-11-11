@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Session</title>
+  <style>
+    /* Body & background */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #d0f0c0, #a8e6a3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .video-container {
+      width: 90%;
+      max-width: 1200px;
+      height: 80vh;
+      background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.35), rgba(200, 255, 200, 0.5));
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+    }
+
+    h1 {
+      color: #1b5e20;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+      text-shadow: 1px 1px 8px rgba(0,0,0,0.15);
+    }
+
+    .video-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 4px solid rgba(27, 94, 32, 0.7);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .instructions {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(200, 255, 200, 0.9);
+      color: #1b5e20;
+      padding: 15px 20px;
+      border-radius: 16px;
+      font-size: 1rem;
+      max-width: 320px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      backdrop-filter: blur(6px);
+    }
+
+    .quit-button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      background-color: #083d04;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+      transition: background-color 0.2s;
+      z-index: 10;
+    }
+
+    .quit-button:hover { background-color: #d32f2f; }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .video-container { height: 60vh; }
+      .instructions { font-size: 0.9rem; max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="video-container">
+    <h1>Workout Session - {{ level|capitalize }}</h1>
+    <img src="{{ url_for('video_feed', level=level, user_id=user_id) }}">
+  </div>
+
+  <button onclick="endSessionEarly()" class="quit-button">
+    I will try harder next time! (End Session)
+  </button>
+
+  <script>
+    // ---------------- Real-Time Voice Feedback ----------------
+    const userId = parseInt("{{ user_id }}");  // <-- Fixed
+    let lastFeedback = "";
+
+    async function fetchFeedback() {
+      try {
+        const response = await fetch(`/feedback/${userId}`);
+        const data = await response.json();
+        const feedbackText = data.feedback;
+
+        if (feedbackText && feedbackText !== lastFeedback) {
+          lastFeedback = feedbackText;
+          speak(feedbackText);
+        }
+      } catch (err) {
+        console.error("Error fetching feedback:", err);
+      }
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return; // Browser does not support
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Poll the server every 2 seconds
+    setInterval(fetchFeedback, 2000);
+    // -----------------------------------------------------------
+
+    function endSessionEarly() {
+        window.location.href = "http://localhost/yogapathshala/customer_dashboard.php"; 
+    }
+</script>
+
+</body>
+</html>

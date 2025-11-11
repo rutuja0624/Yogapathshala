@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  header {
+    background-color: #4caf50;
+    color: white;
+    padding: 20px 0;
+  }
+  .poses {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px;
+  }
+  .pose-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin: 10px;
+    padding: 20px;
+    width: 200px;
+  }
+  .pose-card img {
+    width: 100%;
+    border-radius: 8px;
+  }
+  .pose-card h3 {
+    color: #4caf50;
+  }
+  .start-btn {
+    margin: 20px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #4caf50;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  .btn:hover {
+    background-color: #45a049;
+  }
+</style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ level|capitalize }} Level - Yoga Trainer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>{{ level|capitalize }} Level Yoga</h1>
+    <p>Follow the sequence below:</p>
+  </header>
+
+  <div class="poses">
+    {% for pose in poses %}
+    <div class="pose-card">
+      <img src="{{ url_for('static', filename='poses/' + pose.image) }}" alt="{{ pose.name }}">
+      <h3>{{ pose.name }}</h3>
+      <p>{{ pose.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="start-btn">
+  <a href="/video_feed/{{ level }}" class="btn">🚀 Start Workout</a>
+</div>
+
+</body>
+</html>

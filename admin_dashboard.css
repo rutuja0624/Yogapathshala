@@ -1,0 +1,218 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #f0fdf4, #d1fae5);
+  color: #065f46;
+}
+
+.dashboard-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 2rem;
+}
+
+/* 1. Set the HEADER as the primary Flex container */
+header {
+    display: flex;
+    /* Space between the three items */
+    justify-content: space-between; 
+    align-items: center; 
+    
+    padding: 2rem 0; /* Vertical padding */
+    margin-bottom: 2rem; 
+    /* The header itself should NOT have text-align: center */
+}
+
+/* 2. Container for the H1 and P tags—this is the center column */
+.header-titles {
+    /* CRUCIAL: Allow this block to take up the majority of the space */
+    flex-grow: 1; 
+    /* CRUCIAL: Center the text content within this wide block */
+    text-align: center; 
+}
+
+
+#stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #bbf7d0, #86efac);
+  padding: 1rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+#filters {
+  margin-top: 1.5rem;
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+}
+
+#filters input, #filters select, #filters button {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #d1fae5;
+  font-size: 0.9rem;
+}
+
+#filters button {
+  background: #047857;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+#chartsContainer {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.chart-card {
+  flex: 1 1 45%;
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+  max-width: 480px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.chart-card.heatmap-card {
+  flex: 1 1 95%;
+  max-width: 700px;
+  height: 250px;
+}
+
+.chart-card canvas {
+  max-height: 200px;
+}
+
+#backToTopBtn {
+  display: block;
+  margin: 1rem auto 0 auto;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background-color: #6b21a8;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: background 0.2s, transform 0.2s;
+}
+
+#backToTopBtn:hover {
+  background-color: #7c3aed;
+  transform: translateY(-2px);
+}
+
+
+h3 {
+  margin-top: 0;
+  color: #047857;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  margin-top: 1rem;
+}
+
+th, td {
+  padding: 0.75rem;
+  background: #f9fafb;
+}
+
+th {
+  background: #d1fae5;
+  color: #065f46;
+  cursor: pointer;
+}
+
+tr:hover td {
+  background: #ecfdf5;
+}
+
+td img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.progressBar {
+  background: #d1fae5;
+  border-radius: 5px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progressFill {
+  background: #047857;
+  height: 100%;
+  transition: width 0.6s ease;
+}
+
+/* 3. The Spacer Class: This element balances the button's width on the left */
+.header-spacer {
+    /* Must have the same width as the button to ensure balance */
+    min-width: 120px; /* Estimate a fixed width slightly larger than the button text/padding */
+    height: 1px; /* Minimal height */
+}
+
+/* 4. Style for the Logout Button */
+.header-logout-link {
+    /* Ensures the button stays the same size and doesn't grow */
+    flex-shrink: 0; 
+    /* Set the fixed width for the button (must match the spacer width) */
+    min-width: 120px; 
+    
+    padding: 8px 15px;
+    background: #ef4444; 
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background 0.2s, transform 0.2s;
+    text-align: center;
+}
+
+.header-logout-link:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+}
+
+/* Reset margin for titles inside the flex container */
+header h1, header p {
+    margin: 0;
+}
+    

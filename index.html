@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  header {
+    background-color: #4caf50;
+    color: white;
+    padding: 20px 0;
+  }
+  .levels {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+  }
+  .card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin: 10px;
+    padding: 20px;
+    width: 200px;
+  }
+  .card h2 {
+    color: #4caf50;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 15px;
+    margin-top: 10px;
+    background-color: #4caf50;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  .btn:hover {
+    background-color: #45a049;
+  }
+</style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yoga Trainer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🧘 Yoga Trainer</h1>
+    <p>Select your level and begin your journey!</p>
+  </header>
+
+  <div class="levels">
+    <div class="card">
+      <h2>Beginner</h2>
+      <p>Start with simple and effective yoga poses for relaxation.</p>
+      <a href="/level/easy" class="btn">View Poses</a>
+    </div>
+    <div class="card">
+      <h2>Medium</h2>
+      <p>Take your practice further with intermediate yoga poses.</p>
+      <a href="/level/medium" class="btn">View Poses</a>
+    </div>
+    <div class="card">
+      <h2>Difficult</h2>
+      <p>Challenge yourself with advanced yoga postures.</p>
+      <a href="/level/difficult" class="btn">View Poses</a>
+    </div>
+  </div>
+</body>
+</html>

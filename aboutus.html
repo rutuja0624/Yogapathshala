@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - Yogapathshala</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('img1.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: #f7f7f7;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: black;
+      font-size: 16px;
+    }
+
+    /* About Section */
+    .about-section {
+      max-width: 1000px;
+      margin: 60px auto 20px;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      text-align: center;
+      color: #333;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      user-select: none;
+    }
+
+    .about-section h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #222;
+    }
+
+    /* Team Section */
+    .team-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px; /* space between cards */
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .team-card {
+      width: 250px;
+      height: 320px;
+      perspective: 1500px;
+      cursor: pointer;
+      user-select: none;
+      margin: 0 10px;
+    }
+
+    .team-card:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .team-card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      backface-visibility: hidden; /* THIS IS THE KEY */
+      -webkit-backface-visibility: hidden; /* For Safari */
+    }
+
+    .card-front img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    .card-front h3, .card-back h3 {
+      margin: 10px 0 5px;
+      user-select: none;
+    }
+
+    .card-front p, .card-back p {
+      font-size: 14px;
+      color: #444;
+      user-select: none;
+    }
+
+    @media (max-width: 768px) {
+      .team-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+      .team-card {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">YOGAPATHSHALA</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contactus.html">Contact us</a></li>
+        <li><a href="login.php">Login</a></li>
+        <li><a href="register.php">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h1>About Yogapathshala</h1>
+    <p>
+      Welcome to Yogapathshala – a sanctuary where ancient wisdom meets modern wellness. Our mission is to guide you on a holistic journey through the art of yoga, meditation, and mindfulness.
+      <br><br>
+      Founded with the vision of nurturing mind, body, and soul, we bring together certified instructors, serene practice environments, and a community that supports personal growth. Whether you're a beginner or an experienced yogi, Yogapathshala is your space to breathe, balance, and become.
+    </p>
+
+    <!-- Team Cards -->
+    <div class="team-container">
+      <div class="team-card">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Instructor" />
+            <h3>Aarushi Mehta</h3>
+            <p>Lead Yoga Trainer</p>
+          </div>
+          <div class="card-back">
+            <h3>"Yoga is the journey of the self."</h3>
+            <p>10+ years of experience in Hatha & Vinyasa Yoga.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Instructor" />
+            <h3>Rohan Patel</h3>
+            <p>Meditation Coach</p>
+          </div>
+          <div class="card-back">
+            <h3>"Silence is power."</h3>
+            <p>Guided over 500+ group meditation sessions.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Instructor" />
+            <h3>Neha Sharma</h3>
+            <p>Breathwork Specialist</p>
+          </div>
+          <div class="card-back">
+            <h3>"Just Breathe."</h3>
+            <p>Expert in Pranayama and deep healing breathwork.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JS Flip Function -->
+  <script>
+    const cards = document.querySelectorAll('.team-card');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+      });
+    });
+  </script>
+</body>
+</html>

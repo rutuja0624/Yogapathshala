@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('img1.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: #f7f7f7;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav li {
+      list-style-type: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: black;
+      font-size: 16px;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      margin-top: 60px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      color: #333;
+      display: flex;
+      gap: 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      flex: 1 1 350px;
+    }
+
+    .contact-form h2 {
+      margin-bottom: 25px;
+      font-size: 32px;
+      text-align: center;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      resize: vertical;
+      font-size: 15px;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 12px;
+      background-color: orange;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background-color 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background-color: darkorange;
+    }
+
+    /* Contact Info */
+    .contact-info {
+      flex: 1 1 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 16px;
+      gap: 15px;
+      text-align: center;
+    }
+
+    /* Typing Heading with styles */
+    .typing-heading {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: transparent;
+      background: linear-gradient(90deg, orange, darkorange);
+      -webkit-background-clip: text;
+      background-clip: text;
+      letter-spacing: 3px;
+      min-height: 1.4em;
+      margin-bottom: 15px;
+      margin-left: auto;
+      margin-right: auto;
+      cursor: default;
+      position: relative;
+      user-select: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Blinking cursor effect */
+    .typing-heading::after {
+      content: '|';
+      position: absolute;
+      right: -12px;
+      color: orange;
+      animation: blink 1.2s infinite;
+      font-weight: 900;
+    }
+
+    @keyframes blink {
+      0%, 50% {
+        opacity: 1;
+      }
+      50.1%, 100% {
+        opacity: 0;
+      }
+    }
+
+    /* Animate scale when typing or erasing */
+    .typing-heading.typing {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    .typing-heading.erasing {
+      transform: scale(0.95);
+      opacity: 0.7;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .info-icon {
+      font-size: 20px;
+      color: orange;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <span>YOGAPATHSHALA</span>
+    </div>
+    <nav>
+      <ul>
+         <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contactus.html">Contact us</a></li>
+        <li><a href="login.php">Login</a></li>
+        <li><a href="register.php">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <!-- Form -->
+    <div class="contact-form">
+      <h2>Contact Us</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email" required />
+        <input type="tel" placeholder="Phone Number" />
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- Info -->
+    <div class="contact-info">
+      <h3 id="typing-heading" class="typing-heading"></h3>
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <span>123 Yoga Street, Wellness City, India</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">📞</span>
+        <span>+91 98765 43210</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">✉️</span>
+        <span>contact@yogapathshala.com</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">⏰</span>
+        <span>Mon - Sat: 7:00 AM - 8:00 PM</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const text = "Get in Touch";
+    const heading = document.getElementById("typing-heading");
+    let index = 0;
+    let typing = true;
+
+    function typeErase() {
+      if (typing) {
+        heading.classList.add('typing');
+        heading.classList.remove('erasing');
+        if (index < text.length) {
+          heading.textContent += text.charAt(index);
+          index++;
+          setTimeout(typeErase, 150);
+        } else {
+          typing = false;
+          setTimeout(typeErase, 1800);
+        }
+      } else {
+        heading.classList.add('erasing');
+        heading.classList.remove('typing');
+        if (index > 0) {
+          heading.textContent = text.substring(0, index - 1);
+          index--;
+          setTimeout(typeErase, 100);
+        } else {
+          typing = true;
+          setTimeout(typeErase, 700);
+        }
+      }
+    }
+
+    window.onload = typeErase;
+  </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YogaPathshala Blog</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url('img1.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+      color: #222;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: orange;
+    }
+
+    /* Hero Banner */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #555;
+      min-height: 1.4em; /* reserve space for typing effect */
+      white-space: nowrap; /* prevent line breaks */
+      overflow: hidden;
+      border-right: 2px solid orange;
+      width: fit-content;
+      margin: 0 auto;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+      font-family: monospace;
+    }
+
+    /* Blog Cards Grid */
+    .blog-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 30px;
+    }
+
+    .blog-card {
+      background: rgba(255, 255, 255, 0.85);
+      width: 300px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .blog-content {
+      padding: 20px;
+    }
+
+    .blog-content h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .blog-content p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .read-more-content {
+      display: none;
+    }
+
+    .read-more-btn {
+      margin-top: 10px;
+      color: orange;
+      background: none;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    @media screen and (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .blog-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">YOGAPATHSHALA</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contactus.html">Contact us</a></li>
+        <li><a href="login.php">Login</a></li>
+        <li><a href="register.php">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Yoga Wisdom & Wellness</h1>
+    <p id="typing-text"></p>
+  </section>
+
+  <!-- Blog Cards -->
+  <section class="blog-container">
+
+    <!-- Blog 1 -->
+    <div class="blog-card">
+      <img src="https://images.pexels.com/photos/317157/pexels-photo-317157.jpeg" alt="Morning Yoga">
+      <div class="blog-content">
+        <h3>5 Morning Yoga Poses</h3>
+        <p>
+          Start your day with gentle energy and intention...
+          <span class="read-more-content">Try poses like Tadasana, Cobra, and Child's Pose. Just 10 minutes can align your body and boost your mood!</span>
+        </p>
+        <button class="read-more-btn" onclick="toggleReadMore(this)">Read More</button>
+      </div>
+    </div>
+
+    <!-- Blog 2 -->
+    <div class="blog-card">
+      <img src="https://images.pexels.com/photos/4056723/pexels-photo-4056723.jpeg" alt="Breathwork Yoga">
+      <div class="blog-content">
+        <h3>The Power of Pranayama</h3>
+        <p>
+          Breath is the bridge between body and mind...
+          <span class="read-more-content">Practice deep belly breathing or Nadi Shodhana to calm anxiety, enhance focus, and connect inward.</span>
+        </p>
+        <button class="read-more-btn" onclick="toggleReadMore(this)">Read More</button>
+      </div>
+    </div>
+
+    <!-- Blog 3 -->
+    <div class="blog-card">
+      <img src="https://images.pexels.com/photos/2908175/pexels-photo-2908175.jpeg" alt="Yoga for Back Pain">
+      <div class="blog-content">
+        <h3>Yoga for Back Pain</h3>
+        <p>
+          Say goodbye to stiffness with simple stretches...
+          <span class="read-more-content">Use Cat-Cow, Supine Twist, and Sphinx Pose regularly to release tension and support spinal health.</span>
+        </p>
+        <button class="read-more-btn" onclick="toggleReadMore(this)">Read More</button>
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    const typingText = "Explore the magic of mindfulness, movement, and breathwork.";
+    const typingElement = document.getElementById('typing-text');
+    let index = 0;
+    let typing = true;
+
+    function typeEraseLoop() {
+      if (typing) {
+        // typing forward
+        if (index < typingText.length) {
+          typingElement.textContent += typingText.charAt(index);
+          index++;
+          setTimeout(typeEraseLoop, 80);
+        } else {
+          typing = false;
+          setTimeout(typeEraseLoop, 1500); // pause before erasing
+        }
+      } else {
+        // erasing
+        if (index > 0) {
+          typingElement.textContent = typingText.substring(0, index - 1);
+          index--;
+          setTimeout(typeEraseLoop, 50);
+        } else {
+          typing = true;
+          setTimeout(typeEraseLoop, 500); // pause before typing again
+        }
+      }
+    }
+
+    window.onload = typeEraseLoop;
+
+    // Toggle Read More / Read Less
+    function toggleReadMore(button) {
+      const span = button.previousElementSibling.querySelector('.read-more-content');
+      if (span.style.display === "inline") {
+        span.style.display = "none";
+        button.textContent = "Read More";
+      } else {
+        span.style.display = "inline";
+        button.textContent = "Read Less";
+      }
+    }
+  </script>
+
+</body>
+</html>
